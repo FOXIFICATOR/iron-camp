@@ -1,0 +1,86 @@
+<!doctype html><html lang="ru" class="scroll-smooth"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRON CAMP — выбор гриля для выездов</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{coal:'#18181B',fire:'#EA580C'},fontFamily:{sans:['Inter','sans-serif'],head:['Oswald','sans-serif']}}}}</script>
+<style>
+.btn{display:block;width:100%;text-align:center;background:#EA580C;color:#fff;font-weight:600;border-radius:12px;padding:14px 20px}
+.btn:disabled{opacity:.6;cursor:wait}
+.alt{background:transparent;color:#18181B;border:2px solid #18181B}
+.model{transition:box-shadow .4s,transform .4s,opacity .4s;border:3px solid transparent;scroll-margin-top:80px}
+.model.on{border-color:#EA580C;box-shadow:0 16px 40px #ea580c55;transform:translateY(-4px)}
+.model.off{opacity:.6}
+@media(max-width:767px){#cards{grid-template-columns:1fr!important}}
+</style></head>
+<body class="bg-stone-100 text-coal font-sans">
+<header class="sticky top-0 z-30 bg-coal text-white"><div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+<a href="#top" class="font-head text-2xl font-bold tracking-wide whitespace-nowrap">IRON <span class="text-fire">CAMP</span></a>
+<a href="#quiz" class="bg-fire rounded-xl px-4 py-2 text-sm font-semibold whitespace-nowrap">Подобрать модель</a></div></header>
+<main id="top">
+<section class="bg-coal bg-cover bg-center text-white min-h-[80vh] flex items-end" style="background-image:linear-gradient(rgba(24,24,27,.3),rgba(24,24,27,.93)),url('https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1600')">
+<div class="max-w-6xl w-full mx-auto px-4 py-10">
+<h1 class="font-head text-4xl md:text-6xl font-bold uppercase leading-tight max-w-3xl">Подберите складной гриль под формат ваших выездов за 30 секунд</h1>
+<p class="mt-4 text-lg text-stone-200 max-w-xl">Сравните, сколько места гриль займёт в багажнике, сколько весит и что входит в комплект.</p>
+<a href="#compare" class="btn mt-6 md:!w-72">Сравнить 3 модели</a></div></section>
+
+<section id="quiz" class="max-w-6xl mx-auto px-4 py-12 scroll-mt-16">
+<h2 class="font-head text-3xl uppercase mb-5">Как вы выезжаете?</h2>
+<div class="grid gap-3 md:grid-cols-3">
+<button class="scn alt btn" data-m="A" aria-pressed="false">Пеший поход / рюкзак</button>
+<button class="scn alt btn" data-m="B" aria-pressed="false">Выезд на авто выходного дня</button>
+<button class="scn alt btn" data-m="C" aria-pressed="false">Большая компания и дача</button></div>
+<div id="result" class="hidden mt-5 bg-coal text-white rounded-2xl p-5" aria-live="polite"><p id="rt" class="font-head text-2xl text-fire"></p><p id="rr" class="mt-2"></p><a id="rl" class="inline-block mt-3 underline font-semibold">Посмотреть модель ↓</a></div></section>
+
+<section class="max-w-6xl mx-auto px-4 pb-12"><h2 class="font-head text-3xl uppercase mb-5">Три модели</h2>
+<div id="cards" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;"></div></section>
+
+<section id="compare" class="max-w-6xl mx-auto px-4 pb-14 scroll-mt-20"><h2 class="font-head text-3xl uppercase mb-5">Сравнение</h2>
+<div class="bg-white rounded-2xl shadow overflow-hidden"><table class="w-full table-fixed text-xs sm:text-base break-words">
+<thead class="bg-coal text-white font-head"><tr><th class="w-[28%] p-2 sm:p-4 text-left"><span class="sr-only">Параметр</span></th><th class="p-2 sm:p-4">A<br>Compact</th><th class="p-2 sm:p-4">B<br>Touring</th><th class="p-2 sm:p-4">C<br><span class="text-[11px] sm:text-base">Expedition</span></th></tr></thead>
+<tbody id="tb" class="divide-y divide-stone-200"></tbody></table></div>
+<p class="text-xs text-stone-500 mt-2">* Вместимость шампуров указана для демонстрации.</p></section>
+</main>
+<footer class="bg-coal text-stone-400 text-center text-sm py-8 px-4">IRON CAMP — демонстрационный проект бренда походных грилей.</footer>
+
+<dialog id="m" class="m-auto w-[92%] max-w-md rounded-2xl p-6 backdrop:bg-black/70">
+<form id="f" class="space-y-4"><h3 class="font-head text-2xl uppercase">Задать вопрос менеджеру</h3>
+<label class="block text-sm">Модель<input id="code" name="model" readonly class="mt-1 w-full rounded-xl bg-stone-100 border p-3 font-semibold"></label>
+<label class="block text-sm">Телефон<input name="phone" type="tel" required autocomplete="tel" minlength="10" placeholder="+7 900 000-00-00" class="mt-1 w-full rounded-xl border p-3 text-base"></label>
+<label class="block text-sm">Вопрос<textarea name="q" rows="3" class="mt-1 w-full rounded-xl border p-3 text-base"></textarea></label>
+<label class="flex gap-2 text-xs"><input type="checkbox" required>Согласен на обработку персональных данных</label>
+<button id="send" class="btn">Отправить</button><button type="button" class="x btn alt">Закрыть</button></form>
+<div id="ok" class="hidden text-center py-6"><p class="text-5xl text-fire">✓</p><h3 class="font-head text-2xl uppercase mt-2">Вопрос отправлен</h3><p id="okt" class="my-3"></p><button class="x btn">Готово</button></div></dialog>
+
+<dialog id="buy" class="m-auto w-[92%] max-w-sm rounded-2xl p-6 text-center backdrop:bg-black/70"><p class="mb-4">Это демо: ссылка на покупку пока не подключена.</p><form method="dialog"><button class="btn">Понятно</button></form></dialog>
+
+<script>
+// Вставьте ссылки на карточки товаров
+const SHOP={A:'',B:'',C:''};
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const px=i=>`https://images.pexels.com/photos/${i}/pexels-photo-${i}.jpeg?auto=compress&cs=tinysrgb&w=900`;
+const M=[
+{id:'A',n:'Compact',img:1482803,size:'45 × 25 × 35 см',kg:'5 кг',move:'Складной',set:'Гриль',price:'4 900 ₽',sk:'до 6*',why:'Самый лёгкий и маленький из трёх. Учтите: 5 кг в рюкзаке ощутимы, распределите вес снаряжения в группе.'},
+{id:'B',n:'Touring',img:2233729,size:'60 × 30 × 42 см',kg:'8 кг',move:'Разборный',set:'Гриль + плотный чехол',price:'7 400 ₽',sk:'до 10*',why:'Разбирается для поездки, а плотный чехол бережёт багажник от сажи. Разумный баланс размера и веса.'},
+{id:'C',n:'Expedition',img:533325,size:'80 × 40 × 70 см',kg:'14 кг',move:'В багажнике',set:'Гриль + съёмная полка',price:'11 900 ₽',sk:'до 14*',why:'Самый большой: для компании и дачи, со съёмной полкой под продукты и инструменты. Нужна машина.'}];
+M.forEach(m=>{const e=document.createElement('article');e.id='m'+m.id;e.className='model bg-white rounded-2xl overflow-hidden shadow flex flex-col';
+e.innerHTML=`<div class="bg-coal" style="height:220px"><img src="${px(m.img)}" alt="Гриль у костра, модель ${m.id}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'"></div>
+<div class="p-5 flex flex-col flex-1"><p class="text-fire font-semibold text-sm">Модель ${m.id}</p><h3 class="font-head text-3xl uppercase">${m.n}</h3>
+<dl class="my-4 text-sm space-y-2">${[['Габариты',m.size],['Вес',m.kg],['Перевозка',m.move],['Комплект',m.set]].map(([k,v])=>`<div class="flex justify-between gap-3 border-b border-stone-100 pb-2"><dt class="text-stone-500">${k}</dt><dd class="text-right font-semibold">${v}</dd></div>`).join('')}</dl>
+<p class="font-head text-3xl mt-auto mb-4">${m.price}</p>
+<button class="buy btn mb-2">Перейти к покупке</button><button class="ask btn alt">Задать вопрос менеджеру</button></div>`;
+e.querySelector('.buy').onclick=()=>SHOP[m.id]?window.open(SHOP[m.id],'_blank','noopener'):$('#buy').showModal();
+e.querySelector('.ask').onclick=()=>ask(m.id);
+$('#cards').append(e)});
+$('#tb').innerHTML=[['Габариты','size'],['Вес','kg'],['Перевозка','move'],['Комплект','set'],['Шампуры','sk'],['Цена','price']].map(([t,k])=>`<tr><th class="p-2 sm:p-4 text-left text-stone-500 font-semibold">${t}</th>${M.map(m=>`<td class="p-2 sm:p-4 text-center">${m[k]}</td>`).join('')}</tr>`).join('');
+all('.scn').forEach(b=>b.onclick=()=>{const m=M.find(x=>x.id==b.dataset.m);
+all('.scn').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.classList.toggle('alt',!on)});
+all('.model').forEach(x=>{x.classList.toggle('on',x.id=='m'+m.id);x.classList.toggle('off',x.id!='m'+m.id)});
+$('#result').classList.remove('hidden');$('#rt').textContent=`Вам подойдёт модель ${m.id} «${m.n}»`;$('#rr').textContent=m.why;$('#rl').href='#m'+m.id});
+let timer,sending=false;
+function ask(id){clearTimeout(timer);sending=false;$('#f').reset();$('#code').value='Модель '+id;$('#send').disabled=false;$('#send').textContent='Отправить';$('#f').classList.remove('hidden');$('#ok').classList.add('hidden');$('#m').showModal()}
+$('#f').onsubmit=e=>{e.preventDefault();if(sending)return;sending=true;$('#send').disabled=true;$('#send').textContent='Отправляем…';
+// Демо: замените таймер на запрос к вашему серверу или CRM
+timer=setTimeout(()=>{$('#f').classList.add('hidden');$('#ok').classList.remove('hidden');$('#okt').textContent=$('#code').value+': менеджер свяжется с вами.'},900)};
+all('.x').forEach(b=>b.onclick=()=>$('#m').close());
+$('#m').onclose=()=>clearTimeout(timer);
+</script></body></html>
